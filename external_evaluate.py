@@ -106,7 +106,7 @@ if __name__ == "__main__":
         "--parquet",
         default="data/external_tests/deepfake-real-images-2/data/test-00000-of-00001.parquet",
     )
-    parser.add_argument("--checkpoint", default="models/convnext_tiny_best.ckpt")
+    parser.add_argument("--checkpoint", default="models/convnext_best_3datasets.ckpt")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--max-images", type=int, default=None)
     args = parser.parse_args()

@@ -8,7 +8,7 @@ from convnext_model import load_convnext_checkpoint
 from image_preprocessing import crop_largest_face
 
 # === Load model ===
-model = load_convnext_checkpoint("models/convnext_tiny_best.ckpt")
+model = load_convnext_checkpoint("models/convnext_best_3datasets.ckpt")
 
 # === Preprocessing with optional noise ===
 def distort(image, simulate=True):

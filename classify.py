@@ -3,9 +3,10 @@ from torchvision import transforms
 from PIL import Image
 import argparse
 from convnext_model import load_convnext_checkpoint
+from image_preprocessing import crop_largest_face
 
 # Load your trained model
-def load_model(model_path="models/convnext_tiny_best.ckpt"):
+def load_model(model_path="models/convnext_best_3datasets.ckpt"):
     return load_convnext_checkpoint(model_path)
 
 # Preprocess and classify image
@@ -17,6 +18,7 @@ def predict_image(image_path, model):
                              [0.229, 0.224, 0.225])
     ])
     image = Image.open(image_path).convert("RGB")
+    image = crop_largest_face(image)
     input_tensor = transform(image).unsqueeze(0)
 
     with torch.no_grad():

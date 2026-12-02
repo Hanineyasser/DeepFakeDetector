@@ -4,10 +4,11 @@ import mimetypes
 from PIL import Image
 from torchvision import transforms
 from convnext_model import load_convnext_checkpoint
+from image_preprocessing import crop_largest_face
 
 # === Load Model ===
 def load_model():
-    return load_convnext_checkpoint("models/convnext_tiny_best.ckpt")
+    return load_convnext_checkpoint("models/convnext_best_3datasets.ckpt")
 
 model = load_model()
 
@@ -29,6 +30,7 @@ def predict_file(file_obj):
 
     if mime and mime.startswith("image"):
         img = Image.open(path).convert("RGB")
+        img = crop_largest_face(img)
         tensor = preprocess(img).unsqueeze(0)
         with torch.no_grad():
             out = model(tensor)
